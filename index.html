@@ -215,6 +215,13 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 .lang button { all: unset; cursor: pointer; box-sizing: border-box; min-height: 40px; padding: 8px 20px; display: inline-flex; align-items: center; font-family: "Noto Sans Tamil", "Josefin Sans", sans-serif; font-size: 13px; letter-spacing: .06em; color: var(--ivory-dim); }
 .lang button[aria-pressed="true"] { background: var(--gold-hi); color: var(--plum-ink); }
 .lang button:focus-visible { outline: 2px solid var(--ivory); outline-offset: -4px; }
+/* language toggle: round button like the music one, sits just above it */
+.lang-fab { position: fixed; z-index: 45; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 54px); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--panel); color: var(--gold-hi); border: 1px solid var(--gold-hi); padding: 0; font-family: "Noto Sans Tamil", "Josefin Sans", sans-serif; font-size: 12px; line-height: 1; transition: bottom .5s ease, background .3s, color .3s; }
+.lang-fab.on { background: var(--gold-hi); color: var(--plum-ink); }
+.lang-fab:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.cv-open .lang-fab { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+/* top of the page: no language bar any more, so the first ornament sits closer to the top edge */
+main > .orn:first-of-type { padding-block: 0 4px; }
 :root[lang="ta"] { --font-display: "Noto Serif Tamil", "Cormorant Garamond", serif; --font-label: "Noto Sans Tamil", "Josefin Sans", sans-serif; --font-script: "Noto Serif Tamil", serif; }
 :root[lang="ta"] body { line-height: 1.6; }
 :root[lang="ta"] .eyebrow, :root[lang="ta"] .hint, :root[lang="ta"] .tap, :root[lang="ta"] .btn, :root[lang="ta"] .btn-close, :root[lang="ta"] .glance small, :root[lang="ta"] .count span, :root[lang="ta"] .big-date .day, :root[lang="ta"] .big-date .mon, :root[lang="ta"] .letter .l-label, :root[lang="ta"] .time, :root[lang="ta"] .who small, :root[lang="ta"] .invite .ref { letter-spacing: .03em; padding-left: 0; text-transform: none; }
@@ -400,7 +407,6 @@ html { scroll-snap-type: y proximity; }
 
 <main>
 
-  <div class="lang" role="group" aria-label="Language / மொழி"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ta" aria-pressed="false">தமிழ்</button></div>
 
 
 
@@ -412,7 +418,7 @@ html { scroll-snap-type: y proximity; }
   <!-- envelope -->
   <section id="s-env" aria-labelledby="h-env">
     <p class="eyebrow" data-ta="உங்கள் அழைப்பிதழ்">Your invitation</p>
-    <h2 class="title" id="h-env" data-ta="முத்திரையை உடையுங்கள்">Break the seal</h2>
+    <h2 class="title sr-only" id="h-env" data-ta="முத்திரையை உடையுங்கள்">Break the seal</h2>
     <div class="env-wrap">
       <div class="env-stage">
         <div class="env">
@@ -507,14 +513,13 @@ html { scroll-snap-type: y proximity; }
 </main>
 
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Invitation cover">
-  <div class="lang" role="group" aria-label="Language / மொழி"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ta" aria-pressed="false">தமிழ்</button></div>
   <div class="cover-in">
     <img class="rings cover-rings" src="rings.png" width="72" height="72" alt="">
     <p class="eyebrow" data-ta="பரிசுத்த மெய்விவாக அழைப்பிதழ்">Holy Wedding Invitation</p>
     <img class="cover-std" src="save-the-date.png" width="720" height="447" alt="Save the Date" decoding="async">
     <p class="cover-date" data-ta="திங்கள், 7 டிசம்பர் 2026">Monday, 7 December 2026</p>
-    <p class="cover-verse" data-ta="ஒருவனை ஒருவன் மேற்கொண்டாலும், இருவர் அவனுக்கு எதிர்த்து நிற்பார்கள்; முப்புரிநூலான கயிறு சீக்கிரத்தில் அறாது.">&ldquo;And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.&rdquo;</p>
-    <p class="cover-ref" data-ta="பிரசங்கி 4:12">Ecclesiastes 4:12</p>
+    <p class="cover-verse" data-ta="இயேசுவும் அவருடைய சீஷர்களும் அந்தக் கலியாணத்திற்கு அழைக்கப்பட்டிருந்தார்கள்.">&ldquo;And both Jesus was called, and his disciples, to the marriage.&rdquo;</p>
+    <p class="cover-ref" data-ta="யோவான் 2:2">John 2:2</p>
     <button class="cover-btn" id="cover-btn" type="button" aria-label="Open the invitation"><span class="seal-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span><span class="cover-tap" data-ta="திறக்கத் தொடவும்">Tap to open</span></button>
   </div>
 </div>
@@ -522,6 +527,7 @@ html { scroll-snap-type: y proximity; }
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12V4l6-1.5v8"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="10.5" cy="10.5" r="1.6"/></svg></button>
+<button class="lang-fab" id="lang-fab" type="button" aria-label="Switch to Tamil / தமிழுக்கு மாற்று"><span id="lang-fab-t">தமிழ்</span></button>
 
 <script>
 (function () {
@@ -533,16 +539,18 @@ html { scroll-snap-type: y proximity; }
   try { var sv = localStorage.getItem('inv-lang'); if (sv === 'en' || sv === 'ta') lang = sv; } catch (e) { /* storage unavailable */ }
   var tEls = [].slice.call(document.querySelectorAll('[data-ta]'));
   tEls.forEach(function (e) { if (e.dataset.en === undefined) e.dataset.en = e.innerHTML; });
-  var langBtns = [].slice.call(document.querySelectorAll('.lang button')), refreshers = [];
+  var langFab = document.getElementById('lang-fab'), langFabT = document.getElementById('lang-fab-t'), refreshers = [];
   function setT(e, en, ta) { e.dataset.en = en; e.dataset.ta = ta; e.innerHTML = lang === 'ta' ? ta : en; }
   function applyLang(l) {
     lang = l; document.documentElement.lang = l;
     tEls.forEach(function (e) { if (!e.classList.contains('tap-t')) e.innerHTML = e.dataset[l]; });
-    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
+    langFabT.textContent = l === 'ta' ? 'EN' : '\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD';
+    langFab.setAttribute('aria-label', l === 'ta' ? 'Switch to English' : 'Switch to Tamil / \u0BA4\u0BAE\u0BBF\u0BB4\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0BAE\u0BBE\u0BB1\u0BCD\u0BB1\u0BC1');
+    langFab.classList.toggle('on', l === 'ta');
     refreshers.forEach(function (f) { f(); });
     try { localStorage.setItem('inv-lang', l); } catch (e) { /* storage unavailable */ }
   }
-  langBtns.forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.l); }); });
+  langFab.addEventListener('click', function () { applyLang(lang === 'ta' ? 'en' : 'ta'); });
 
 
   /* scroll reveal (transform only) */
