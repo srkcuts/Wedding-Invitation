@@ -281,7 +281,7 @@ button.btn { background: transparent; cursor: pointer; }
 .cover-btn { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; -webkit-tap-highlight-color: transparent; }
 .cover-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 8px; border-radius: 12px; }
 .seal-ball { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, var(--wine-hi), var(--wine) 70%); box-shadow: 0 6px 16px rgba(90,30,40,.4), inset 0 0 0 3px rgba(0,0,0,.08), inset 0 0 0 5px rgba(255,210,140,.5); animation: sealPulse 2.8s ease-in-out infinite; }
-.seal-ball svg { width: 26px; height: 36px; fill: #f3d9a0; }
+.seal-ball svg { width: 36px; height: 36px; fill: #f3d9a0; }
 @keyframes sealPulse { 0% { box-shadow: 0 0 0 0 rgba(166,78,94,.5), 0 6px 16px rgba(90,30,40,.4), inset 0 0 0 3px rgba(0,0,0,.08), inset 0 0 0 5px rgba(255,210,140,.5); } 70%, 100% { box-shadow: 0 0 0 20px rgba(166,78,94,0), 0 6px 16px rgba(90,30,40,.4), inset 0 0 0 3px rgba(0,0,0,.08), inset 0 0 0 5px rgba(255,210,140,.5); } }
 .cover-tap { font-family: var(--font-label); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); padding-left: .3em; }
 :root[lang="ta"] .cover-tap { letter-spacing: .03em; text-transform: none; font-size: 15px; padding-left: 0; }
@@ -291,6 +291,22 @@ button.btn { background: transparent; cursor: pointer; }
 .hero-arch img.std-art { position: absolute; left: 21%; top: 59%; width: 58%; height: auto; animation: stdIn 1.5s cubic-bezier(.2,.7,.2,1) .5s both; filter: drop-shadow(0 2px 4px rgba(120,20,20,.18)); }
 .rings { width: 40px; height: 40px; object-fit: contain; flex: none; }
 .rings.cover-rings { width: 72px; height: 72px; }
+
+/* cover: Save the Date + verse (replaces the names) */
+.cover-std { display: block; width: min(74vw, 290px); height: auto; filter: drop-shadow(0 2px 4px rgba(120,20,20,.18)); }
+.cover-verse { margin: 0; max-width: 330px; font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ivory-dim); }
+.cover-ref { margin: -6px 0 0; font-family: var(--font-label); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); padding-left: .3em; }
+:root[lang="ta"] .cover-verse { font-style: normal; font-size: 15px; line-height: 1.7; }
+:root[lang="ta"] .cover-ref { letter-spacing: .03em; text-transform: none; font-size: 13px; padding-left: 0; }
+@media (max-height: 740px) {
+  .cover-in { gap: 10px; }
+  .cover-std { width: min(58vw, 200px); }
+  .rings.cover-rings { width: 52px; height: 52px; }
+  .seal-ball { width: 70px; height: 70px; }
+  .cover-btn { margin-top: 8px; }
+  .cover-verse { font-size: 15px; line-height: 1.4; }
+  :root[lang="ta"] .cover-verse { font-size: 13.5px; line-height: 1.55; }
+}
 .mi { display: block; width: 44px; height: 44px; background: #f3d9a0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 
 /* ===== new hero: monogram + big Save the Date + roses ===== */
@@ -361,6 +377,7 @@ html { scroll-snap-type: y proximity; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="cross" viewBox="0 0 24 34"><path d="M10 0h4v9h8v4h-8v21h-4V13H2V9h8z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8C20.5 15.7 12 21 12 21z"/></symbol>
     <symbol id="leaf" viewBox="0 0 24 12"><path d="M0 6C6 -2 18 -2 24 6C18 14 6 14 0 6Z"/></symbol>
     <symbol id="flower" viewBox="-20 -20 40 40">
       <g><ellipse cx="0" cy="-11" rx="4.6" ry="9"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(45)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(90)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(135)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(180)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(225)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(270)"/><ellipse cx="0" cy="-11" rx="4.6" ry="9" transform="rotate(315)"/></g>
@@ -387,28 +404,8 @@ html { scroll-snap-type: y proximity; }
 
 
 
-  <!-- hero -->
-  <section id="s-hero" aria-labelledby="h-hero">
-    <p class="eyebrow" data-ta="தேவனுக்கு மகிமை!">Glory to God!</p>
-    <div class="hero-arch" id="hero">
-      <span class="h-glow" aria-hidden="true"></span>
-      <span class="h-sp" style="left:19%;top:15.8%" aria-hidden="true">✦</span><span class="h-sp" style="right:17.5%;top:19.7%" aria-hidden="true">✦</span><span class="h-sp sm" style="left:26%;top:31%" aria-hidden="true">✦</span><span class="h-sp sm" style="right:25%;top:12.1%" aria-hidden="true">✦</span>
-      <p class="h-top" data-ta="பரிசுத்த மெய்விவாகம்">The Wedding of</p>
-      <img class="h-mono" src="hero-mono.png" width="397" height="408" alt="I and P monogram" decoding="async">
-      <img class="std-art" src="save-the-date.png" width="720" height="447" alt="Save the Date" decoding="async">
-      <p class="h-names">S. IMMANUEL &amp; P. PREETHI</p>
-      <div class="h-gl">
-        <div><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span><small data-ta="நாள்">Date</small><b data-ta="திங்கள், 7 டிசம்பர் 2026">Monday, 7 December 2026</b></span></div>
-        <div><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><small data-ta="பரிசுத்த மெய்விவாகம்">Holy Wedding</small><b data-ta="மாலை 05:00 மணி">05:00 PM</b></span></div>
-        <div><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg><span><small data-ta="அன்பின் உபசரிப்பு">Reception</small><b data-ta="மாலை 07:30 மணி">07:30 PM</b></span></div>
-        <div><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><small data-ta="இடம்">Venue</small><b data-ta="தண்டையார்பேட்டை, சென்னை">Tondiarpet, Chennai</b></span></div>
-      </div>
-      <p class="h-hint"><span class="dot"></span><span data-ta="கீழே நகர்த்தவும்">Scroll down</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
-      <img class="h-rose r" src="rose-r.jpg" width="200" height="410" alt="" decoding="async">
-      <img class="h-rose l" src="rose-l.jpg" width="190" height="360" alt="" decoding="async">
-      <h1 class="sr-only" id="h-hero" data-ta="இம்மானுவேல் &amp; பிரித்தி – நாள் குறித்துக் கொள்ளுங்கள்: திங்கள், 7 டிசம்பர் 2026">Immanuel &amp; Preethi – Save the Date: Monday, 7 December 2026</h1>
-    </div>
-  </section>
+  <!-- page heading (screen readers only) -->
+  <h1 class="sr-only" id="h-hero" data-ta="இம்மானுவேல் &amp; பிரித்தி – நாள் குறித்துக் கொள்ளுங்கள்: திங்கள், 7 டிசம்பர் 2026">Immanuel &amp; Preethi – Save the Date: Monday, 7 December 2026</h1>
 
   <div class="orn" aria-hidden="true"><span class="row"><svg class="ico"><use href="#i-olive"/></svg><img class="rings" src="rings.png" width="40" height="40" alt=""><svg class="ico" style="transform:scaleX(-1)"><use href="#i-olive"/></svg></span></div>
 
@@ -514,9 +511,11 @@ html { scroll-snap-type: y proximity; }
   <div class="cover-in">
     <img class="rings cover-rings" src="rings.png" width="72" height="72" alt="">
     <p class="eyebrow" data-ta="பரிசுத்த மெய்விவாக அழைப்பிதழ்">Holy Wedding Invitation</p>
-    <h2 class="cover-names" style="font-weight:400">Immanuel<span>&amp;</span>Preethi</h2>
+    <img class="cover-std" src="save-the-date.png" width="720" height="447" alt="Save the Date" decoding="async">
     <p class="cover-date" data-ta="திங்கள், 7 டிசம்பர் 2026">Monday, 7 December 2026</p>
-    <button class="cover-btn" id="cover-btn" type="button" aria-label="Open the invitation"><span class="seal-ball"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#cross"/></svg></span><span class="cover-tap" data-ta="திறக்கத் தொடவும்">Tap to open</span></button>
+    <p class="cover-verse" data-ta="ஒருவனை ஒருவன் மேற்கொண்டாலும், இருவர் அவனுக்கு எதிர்த்து நிற்பார்கள்; முப்புரிநூலான கயிறு சீக்கிரத்தில் அறாது.">&ldquo;And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.&rdquo;</p>
+    <p class="cover-ref" data-ta="பிரசங்கி 4:12">Ecclesiastes 4:12</p>
+    <button class="cover-btn" id="cover-btn" type="button" aria-label="Open the invitation"><span class="seal-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span><span class="cover-tap" data-ta="திறக்கத் தொடவும்">Tap to open</span></button>
   </div>
 </div>
 
@@ -628,7 +627,7 @@ html { scroll-snap-type: y proximity; }
   document.querySelector('.seal').addEventListener('click', function () { if (!still) setTimeout(playVid, 900); });
   vid.addEventListener('click', function () { if (vid.paused) playVid(); else vid.pause(); });
   wire('s-env', '.seal', 80); wire('s-church', '.rc-btn', 80, true); wire('s-hall', '.rc-btn', 70, true);
-  /* automatic opening: when a card sits in the middle of the screen for about 1 seconds, it opens by itself */
+  /* automatic opening: when a card sits in the middle of the screen for about 2 seconds, it opens by itself */
   function autoOpen(id, btnSel) {
     var sec = document.getElementById(id), btn = sec.querySelector(btnSel), t = null, done = false;
     btn.addEventListener('click', function () { done = true; clearTimeout(t); });
