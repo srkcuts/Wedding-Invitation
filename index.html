@@ -361,13 +361,21 @@ html { scroll-snap-type: y proximity; }
 .h-gl .ico { width: 6.7cqw; height: 6.7cqw; }
 .h-hint .chev { width: 4.4cqw; height: 4.4cqw; }
 
+/* wedding + reception cards: a little lighter */
+.rc-btn { padding: 26px 18px; gap: 10px; }
+.badge { width: 72px; } .mi { width: 38px; height: 38px; }
+.rc-body { padding: 20px 18px 22px; gap: 8px; }
+.big-date .num { font-size: 68px; } .big-date .day { font-size: 12px; } .big-date .mon { font-size: 14px; }
+.time { font-size: 22px; } .place { font-size: 24px; } .addr { font-size: 17px; line-height: 1.4; }
+.btn-close { margin-top: 8px; }
+
 /* shorter phones: tighter opened cards so a whole card fits the screen */
 @media (max-height: 800px) {
-  .rc-btn { padding: 22px 16px; gap: 8px; }
-  .badge { width: 64px; } .mi { width: 34px; height: 34px; }
-  .rc-body { padding: 16px 16px 18px; gap: 6px; }
-  .big-date .num { font-size: 60px; } .big-date .day, .big-date .mon { font-size: 12px; }
-  .time { font-size: 21px; } .place { font-size: 22px; } .addr { font-size: 16px; line-height: 1.35; }
+  .rc-btn { padding: 18px 16px; gap: 7px; }
+  .badge { width: 58px; } .mi { width: 32px; height: 32px; }
+  .rc-body { padding: 12px 16px 14px; gap: 5px; }
+  .big-date .num { font-size: 54px; } .big-date .day, .big-date .mon { font-size: 12px; }
+  .time { font-size: 20px; } .place { font-size: 21px; } .addr { font-size: 15px; line-height: 1.35; }
   .btn { padding: 9px 16px; margin-top: 2px; } .btn-close { min-height: 36px; margin-top: 6px; }
   section { gap: 10px; }
 }
@@ -602,8 +610,8 @@ html { scroll-snap-type: y proximity; }
   }
 
   /* only re-centre an opened card if part of it is cut off, and never while the guest is still scrolling */
-  var lastInput = 0;
-  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true }); });
+  var lastInput = 0, userMoved = false;
+  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { lastInput = Date.now(); userMoved = true; }, { passive: true }); });
   function ensureVisible(sec, tries) {
     if (Date.now() - lastInput < 600 && tries < 5) { setTimeout(function () { ensureVisible(sec, tries + 1); }, 600); return; }
     var r = sec.getBoundingClientRect();
@@ -643,7 +651,8 @@ html { scroll-snap-type: y proximity; }
     function arm() {
       t = setTimeout(function () {
         t = null;
-        if (document.documentElement.classList.contains('cv-open')) { arm(); return; }
+        /* the wedding and reception cards wait until the guest scrolls down to them; they never open (and scroll) on their own right after the cover */
+        if (document.documentElement.classList.contains('cv-open') || (id !== 's-env' && !userMoved)) { arm(); return; }
         if (!done && !sec.classList.contains('is-open')) { done = true; btn.click(); }
       }, 1800);
     }
