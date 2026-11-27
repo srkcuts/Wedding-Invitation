@@ -225,6 +225,11 @@ main > .orn:first-of-type { padding-block: 0 4px; }
 :root[lang="ta"] { --font-display: "Noto Serif Tamil", "Cormorant Garamond", serif; --font-label: "Noto Sans Tamil", "Josefin Sans", sans-serif; --font-script: "Noto Serif Tamil", serif; }
 :root[lang="ta"] body { line-height: 1.6; }
 :root[lang="ta"] .eyebrow, :root[lang="ta"] .hint, :root[lang="ta"] .tap, :root[lang="ta"] .btn, :root[lang="ta"] .btn-close, :root[lang="ta"] .glance small, :root[lang="ta"] .count span, :root[lang="ta"] .big-date .day, :root[lang="ta"] .big-date .mon, :root[lang="ta"] .letter .l-label, :root[lang="ta"] .time, :root[lang="ta"] .who small, :root[lang="ta"] .invite .ref { letter-spacing: .03em; padding-left: 0; text-transform: none; }
+:root[lang="ta"] .btn { padding-left: 22px; gap: 12px; }
+:root[lang="ta"] .btn-close { padding-left: 18px; justify-content: center; }
+:root[lang="ta"] .addr { text-wrap: balance; font-variant-numeric: lining-nums; }
+:root[lang="ta"] .addr .nw { white-space: nowrap; }
+:root[lang="ta"] .time.ta-fit { font-size: 26px !important; white-space: nowrap; }
 :root[lang="ta"] .eyebrow { font-size: 14px; }
 :root[lang="ta"] .title, :root[lang="ta"] .rc-title { line-height: 1.4; }
 :root[lang="ta"] .title { font-size: clamp(26px, 7vw, 34px); }
@@ -461,8 +466,8 @@ html { scroll-snap-type: y proximity; }
         <p class="time stg" style="--i:1" data-ta="மாலை 05:00 மணி">05:00 PM</p>
         <div class="rule stg" style="--i:2"></div>
         <p class="place stg" style="--i:3" data-ta="ஏலீம் புதிய எருசலேம் சபை">Elim New Jerusalem Church</p>
-        <p class="addr stg" style="--i:4" data-ta="நெ. 110E, இளைய முதலி தெரு,<br>தண்டையார்பேட்டை, சென்னை – 600 081">No. 110E, Ilaya Mudali Street,<br>Tondiarpet, Chennai – 600081</p>
-        <a class="btn stg" style="--i:5" href="https://www.google.com/maps/search/?api=1&amp;query=Elim+New+Jerusalem+Church+Tondiarpet+Chennai+600081" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span data-ta="வரைபடத்தில் காண">Show on map</span></a>
+        <p class="addr stg" style="--i:4" data-ta="நெ. 110E, இளைய முதலி தெரு,<br>தண்டையார்பேட்டை,<br><span class='nw'>சென்னை – 600 081</span>">No. 110E, Ilaya Mudali Street,<br>Tondiarpet, Chennai – 600081</p>
+        <a class="btn stg" style="--i:5" href="https://www.google.com/maps/search/?api=1&amp;query=Elim+New+Jerusalam+Church&amp;query_place_id=ChIJOSc1KPNvUjoR7jKcGcS362I" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span data-ta="வரைபடத்தில் காண">Show on map</span></a>
         <button class="btn-close stg" style="--i:6" type="button" data-ta="மூடு">Close</button>
       </div></div></div>
     </div>
@@ -481,11 +486,11 @@ html { scroll-snap-type: y proximity; }
         <span class="tap"><span class="dot"></span><span class="tap-t" data-ta="தானாகத் திறக்கும்">Opens automatically</span></span>
       </button></h2>
       <div class="reveal" id="hall-panel"><div class="inner"><div class="rc-body">
-        <p class="time stg" style="--i:0; font-size:34px" data-ta="மாலை 07:30 மணி">07:30 PM</p>
+        <p class="time ta-fit stg" style="--i:0; font-size:34px" data-ta="மாலை 07:30 மணி">07:30 PM</p>
         <p class="script stg" style="--i:1; font-size:30px; line-height:1.25; margin-bottom:4px" data-ta="முதல்">Onwards</p>
         <div class="rule stg" style="--i:2"></div>
         <p class="place stg" style="--i:3" data-ta="S.S. திருமண மாளிகை">S.S. Mahal</p>
-        <p class="addr stg" style="--i:4" data-ta="(ஏலீம் சபை அருகில்)<br>No. 112/3, Ilaya Mudali Street, Thiruvalluvar Nagar,<br>New Washermenpet, Tondiarpet,<br>Chennai – 600081">(Near Elim Church)<br>No. 112/3, Ilaya Mudali Street, Thiruvalluvar Nagar,<br>New Washermenpet, Tondiarpet,<br>Chennai – 600081</p>
+        <p class="addr stg" style="--i:4" data-ta="(ஏலீம் சபை அருகில்)<br>நெ. 112/3, இளைய முதலி தெரு,<br>திருவள்ளுவர் நகர்,<br><span class='nw'>புது வண்ணாரப்பேட்டை,</span><br>தண்டையார்பேட்டை,<br><span class='nw'>சென்னை – 600 081</span>">(Near Elim Church)<br>No. 112/3, Ilaya Mudali Street, Thiruvalluvar Nagar,<br>New Washermenpet, Tondiarpet,<br>Chennai – 600081</p>
         <p class="script stg" style="--i:5; font-size:26px; line-height:1.3; margin:10px 0 8px" data-ta="அன்பின் விருந்து">Dinner to follow</p>
         <a class="btn stg" style="--i:6" href="https://www.google.com/maps/search/?api=1&amp;query=SS+Mahal+Tondiarpet+Chennai+600081" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span data-ta="வரைபடத்தில் காண">Show on map</span></a>
         <button class="btn-close stg" style="--i:7" type="button" data-ta="மூடு">Close</button>
